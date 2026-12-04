@@ -1,0 +1,232 @@
+/* ===== Market - estiloak ===== */
+:root {
+	--primary: #4f46e5;
+	--primary-dark: #4338ca;
+	--primary-soft: #eef2ff;
+	--bg: #f4f5fb;
+	--card: #ffffff;
+	--text: #1f2937;
+	--muted: #6b7280;
+	--border: #e5e7eb;
+	--danger: #b91c1c;
+	--danger-bg: #fef2f2;
+	--ok: #166534;
+	--ok-bg: #f0fdf4;
+	--radius: 12px;
+	--shadow: 0 1px 3px rgba(16, 24, 40, .08), 0 4px 14px rgba(16, 24, 40, .06);
+}
+
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+	line-height: 1.5;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+a { color: var(--primary); }
+
+.container {
+	width: 100%;
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+/* ===== Goiburua ===== */
+.topbar {
+	background: var(--card);
+	border-bottom: 1px solid var(--border);
+	position: sticky;
+	top: 0;
+	z-index: 10;
+}
+.topbar-inner {
+	display: flex;
+	align-items: center;
+	gap: 24px;
+	min-height: 60px;
+}
+.brand {
+	font-size: 1.35rem;
+	font-weight: 700;
+	color: var(--primary) !important;
+	text-decoration: none;
+	letter-spacing: -.02em;
+}
+.brand::before {
+	content: "";
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--primary);
+	margin-right: 8px;
+}
+.nav {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+.nav-link {
+	color: var(--text) !important;
+	text-decoration: none;
+	padding: 8px 12px;
+	border-radius: 8px;
+	font-weight: 500;
+}
+.nav-link:hover { background: var(--primary-soft); color: var(--primary) !important; }
+.nav-group { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.user { color: var(--muted); margin-right: 6px; }
+.user::before { content: "👤 "; }
+
+/* ===== Edukia ===== */
+.content { flex: 1; padding: 32px 0 48px; }
+
+h1, h2, h3 { line-height: 1.25; margin: 0 0 .6em; letter-spacing: -.01em; }
+h2 { font-size: 1.5rem; }
+
+.card {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 24px;
+}
+.card-narrow { max-width: 460px; margin: 0 auto; }
+.card-form { max-width: 620px; margin: 0 auto; }
+
+/* ===== Hasiera ===== */
+.hero {
+	text-align: center;
+	padding: 36px 20px 28px;
+}
+.hero h1 { font-size: 2.4rem; margin-bottom: .3em; }
+.hero p { color: var(--muted); font-size: 1.1rem; margin: 0; }
+.hero .hello { margin-top: 12px; color: var(--primary); font-weight: 600; }
+
+.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 18px;
+	margin-top: 8px;
+}
+a.tile {
+	display: block;
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 24px;
+	text-decoration: none;
+	color: var(--text);
+	transition: transform .12s ease, border-color .12s ease;
+}
+a.tile:hover { transform: translateY(-3px); border-color: var(--primary); }
+.tile-title { display: block; font-size: 1.15rem; font-weight: 600; color: var(--primary); margin-bottom: 6px; }
+.tile-text { display: block; color: var(--muted); font-size: .95rem; }
+
+/* ===== Formularioak ===== */
+.form-grid { width: 100%; border-collapse: separate; border-spacing: 0 14px; }
+.form-grid td { vertical-align: top; }
+.form-grid td:first-child { width: 36%; padding-right: 12px; padding-top: 9px; }
+.form-grid label { font-weight: 600; font-size: .92rem; }
+
+input[type="text"], input[type="password"], textarea, select {
+	width: 100%;
+	padding: 9px 12px;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	font: inherit;
+	background: #fff;
+	color: var(--text);
+}
+input[type="text"]:focus, input[type="password"]:focus, textarea:focus, select:focus {
+	outline: 2px solid var(--primary-soft);
+	border-color: var(--primary);
+}
+textarea { min-height: 100px; resize: vertical; }
+.ui-datepicker, .ui-calendar, .ui-datepicker-group { max-width: 100%; }
+.form-grid .ui-calendar, .form-grid .ui-calendar input { width: 100%; }
+
+/* ===== Botoiak ===== */
+.btn, input.btn[type="button"], input.btn[type="submit"], a.btn {
+	display: inline-block;
+	padding: 9px 18px;
+	border-radius: 8px;
+	border: 1px solid var(--border);
+	background: #fff;
+	color: var(--text);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background .12s ease;
+}
+.btn:hover { background: var(--primary-soft); }
+.btn-primary, input.btn-primary[type="submit"], input.btn-primary[type="button"], a.btn-primary {
+	background: var(--primary);
+	border-color: var(--primary);
+	color: #fff !important;
+}
+.btn-primary:hover { background: var(--primary-dark); }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; align-items: center; }
+.btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn-danger:hover { background: #991b1b; }
+.actions form { margin: 0; }
+.actions-end { justify-content: flex-end; }
+
+/* ===== Bilaketa ===== */
+.search-bar { display: flex; gap: 10px; margin-bottom: 20px; }
+.search-bar input[type="text"] { flex: 1; }
+
+/* ===== Taula (PrimeFaces) ===== */
+.ui-datatable { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.ui-datatable .ui-datatable-header { background: var(--primary); color: #fff; font-weight: 600; border: 0; }
+.ui-datatable thead th { background: var(--primary-soft); color: var(--text); }
+.ui-datatable tbody tr:hover { background: #fafaff; }
+.ui-datatable a { color: var(--primary); font-weight: 600; text-decoration: none; }
+.ui-datatable a:hover { text-decoration: underline; }
+
+/* ===== Eskaintza ikusi ===== */
+.detail { display: grid; grid-template-columns: 1fr; gap: 20px; }
+@media (min-width: 720px) { .detail.with-image { grid-template-columns: 1.4fr 1fr; } }
+.detail-list { margin: 0; display: grid; grid-template-columns: 140px 1fr; gap: 10px 14px; }
+.detail-list dt { color: var(--muted); font-weight: 600; }
+.detail-list dd { margin: 0; }
+.price { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+.badge {
+	display: inline-block;
+	padding: 2px 10px;
+	border-radius: 999px;
+	background: var(--primary-soft);
+	color: var(--primary);
+	font-size: .85rem;
+	font-weight: 600;
+}
+.detail img { max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }
+
+/* ===== Mezuak ===== */
+ul.messages { list-style: none; margin: 0 0 20px; padding: 0; }
+ul.messages li {
+	padding: 10px 14px;
+	border-radius: 8px;
+	margin-bottom: 8px;
+	border: 1px solid transparent;
+}
+li.msg-info { background: var(--primary-soft); color: var(--primary-dark); border-color: #c7d2fe !important; }
+li.msg-ok { background: var(--ok-bg); color: var(--ok); }
+li.msg-error, li.msg-fatal { background: var(--danger-bg); color: var(--danger); border-color: #fecaca !important; }
+li.msg-warn { background: #fffbeb; color: #92400e; border-color: #fde68a !important; }
+
+/* ===== Oina ===== */
+.footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 18px 0; border-top: 1px solid var(--border); background: var(--card); }
+
+.muted { color: var(--muted); }

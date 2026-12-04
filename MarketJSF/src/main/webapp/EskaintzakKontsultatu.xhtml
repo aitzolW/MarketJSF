@@ -1,0 +1,40 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:p="primefaces"
+	xmlns:a="jakarta.faces.passthrough"
+	xmlns:ui="jakarta.faces.facelets"
+	template="/WEB-INF/templates/layout.xhtml">
+
+	<ui:define name="title">Eskaintzak - Market</ui:define>
+
+	<ui:define name="content">
+		<h2>Eskaintzak bilatu</h2>
+		<h:form id="nireForm">
+			<div class="search-bar">
+				<h:inputText id="testua" value="#{eskaintzak.bilatzekoTestua}"
+					a:placeholder="Bilatu titulu bidez..." />
+				<h:commandButton value="Bilatu" action="#{eskaintzak.bilatu}" styleClass="btn btn-primary" />
+			</div>
+
+			<p:dataTable id="taula" value="#{eskaintzak.eskaintzak}" var="s"
+				rendered="#{not empty eskaintzak.eskaintzak}">
+				<f:facet name="header">Eskaintzak</f:facet>
+				<p:column headerText="Tituloa">
+					<h:commandLink value="#{s.title}" action="#{eskaintzak.aukeratu(s)}" />
+				</p:column>
+				<p:column headerText="Prezioa">
+					<h:outputText value="#{s.price}">
+						<f:convertNumber minFractionDigits="2" maxFractionDigits="2" />
+					</h:outputText>
+					<h:outputText value=" &#8364;" />
+				</p:column>
+				<p:column headerText="Argitarapen eguna">
+					<h:outputText value="#{s.publicationDate}">
+						<f:convertDateTime pattern="dd-MM-yyyy" timeZone="Europe/Madrid" />
+					</h:outputText>
+				</p:column>
+			</p:dataTable>
+		</h:form>
+	</ui:define>
+</ui:composition>
