@@ -1,0 +1,32 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:p="primefaces"
+	xmlns:ui="jakarta.faces.facelets"
+	template="/WEB-INF/templates/layout.xhtml">
+
+	<ui:define name="title">Bilatu eskaintzen egoera - Market</ui:define>
+
+	<ui:define name="content">
+		<h2>Bilatu</h2>
+
+		<h:form>
+			<div class="search-bar">
+				<h:outputLabel for="egoera" value="Egoera:" />
+				<h:selectOneMenu id="egoera" value="#{egoeraBilaketa.egoera}">
+					<f:selectItems value="#{egoeraBilaketa.egoerak}" />
+				</h:selectOneMenu>
+				<h:commandButton value="Bilatu" action="#{egoeraBilaketa.bilatu}" styleClass="btn btn-primary" />
+			</div>
+
+			<p:dataTable value="#{egoeraBilaketa.emaitzak}" var="s"
+				rendered="#{not empty egoeraBilaketa.emaitzak}">
+				<p:column headerText="Tituloa">
+					<h:commandLink value="#{s.title}" action="#{egoeraBilaketa.aukeratu(s)}" />
+				</p:column>
+			</p:dataTable>
+		</h:form>
+
+		<p><h:link outcome="HasieraOrria" value="&#8592; Hasiera" styleClass="btn" /></p>
+	</ui:define>
+</ui:composition>

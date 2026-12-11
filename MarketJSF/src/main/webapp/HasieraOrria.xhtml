@@ -1,0 +1,49 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:ui="jakarta.faces.facelets"
+	template="/WEB-INF/templates/layout.xhtml">
+
+	<ui:define name="title">Hasiera - Market</ui:define>
+
+	<ui:define name="content">
+		<section class="hero">
+			<h1>Market</h1>
+			<p>Erosi eta saldu zure gauza erabiliak, erraz eta azkar.</p>
+			<h:panelGroup layout="block" styleClass="hello" rendered="#{saioa.logeatuta}">
+				<h:outputText value="Kaixo, #{saioa.saltzaileIzena}!" />
+			</h:panelGroup>
+		</section>
+
+		<div class="cards">
+			<h:link outcome="EskaintzakKontsultatu" styleClass="tile">
+				<h:outputText value="Eskaintzak konsultatu" styleClass="tile-title" />
+				<h:outputText value="Bilatu zure interesekoa den produktua eta ikusi xehetasunak." styleClass="tile-text" />
+			</h:link>
+
+			<h:link outcome="EskaintzaSortu" styleClass="tile" rendered="#{saioa.logeatuta}">
+				<h:outputText value="Eskaintza sortu" styleClass="tile-title" />
+				<h:outputText value="Argitaratu saltzeko duzun produktu berri bat." styleClass="tile-text" />
+			</h:link>
+			
+			<h:link outcome="NireEskaintzak" styleClass="tile" rendered="#{saioa.logeatuta}">
+				<h:outputText value="Nire Eskaintzak" styleClass="tile-title" />
+				<h:outputText value="Ikusi zure eskaintzak eta ezabatu nahi dituzunak." styleClass="tile-text" />
+			</h:link>
+			
+			<h:link outcome="EgoeraBilaketa" styleClass="tile">
+			<h:outputText value="Egoeraren bidez eskaintzak bilatu" styleClass="tile-title" />
+			<h:outputText value="Aukeratu egoera bat eta ikusi egoera hori duten eskaintzak." styleClass="tile-text" />
+			</h:link>
+
+			<h:link outcome="SaioaHasi" styleClass="tile" rendered="#{not saioa.logeatuta}">
+				<h:outputText value="Saioa hasi" styleClass="tile-title" />
+				<h:outputText value="Sartu zure kontuarekin eskaintzak sortzeko." styleClass="tile-text" />
+			</h:link>
+
+			<h:link outcome="Erregistratu" styleClass="tile" rendered="#{not saioa.logeatuta}">
+				<h:outputText value="Erregistratu" styleClass="tile-title" />
+				<h:outputText value="Sortu kontu berri bat eta hasi saltzen." styleClass="tile-text" />
+			</h:link>
+		</div>
+	</ui:define>
+</ui:composition>

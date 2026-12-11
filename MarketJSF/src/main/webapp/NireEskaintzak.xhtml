@@ -1,0 +1,46 @@
+<ui:composition xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:p="primefaces"
+	xmlns:ui="jakarta.faces.facelets"
+	template="/WEB-INF/templates/layout.xhtml">
+
+	<ui:define name="title">Nire eskaintzak - Market</ui:define>
+
+	<ui:define name="content">
+		<h2>Nire eskaintzak</h2>
+
+		<h:panelGroup rendered="#{not saioa.logeatuta}">
+			<p>Saioa hasi behar duzu zure eskaintzak ikusteko.</p>
+			<h:link outcome="SaioaHasi" value="Saioa hasi" styleClass="btn btn-primary" />
+		</h:panelGroup>
+
+		<h:form rendered="#{saioa.logeatuta}">
+			<p:dataTable value="#{nireak.eskaintzak}" var="s" rendered="#{not empty nireak.eskaintzak}">
+				<p:column headerText="Tituloa">
+					<h:outputText value="#{s.title}" />
+				</p:column>
+				<p:column headerText="Prezioa">
+					<h:outputText value="#{s.price}">
+						<f:convertNumber minFractionDigits="2" maxFractionDigits="2" />
+					</h:outputText>
+					<h:outputText value=" &#8364;" />
+				</p:column>
+				<p:column headerText="Argitarapen eguna">
+					<h:outputText value="#{s.publicationDate}">
+						<f:convertDateTime pattern="dd-MM-yyyy" timeZone="Europe/Madrid" />
+					</h:outputText>
+				</p:column>
+				<p:column headerText="">
+					<h:commandButton value="Ezabatu" action="#{nireak.ezabatu(s)}"
+						styleClass="btn btn-danger"
+						onclick="return confirm('Ziur zaude eskaintza ezabatu nahi duzula?');" />
+				</p:column>
+			</p:dataTable>
+			<h:outputText value="Ez daukazu eskaintzarik." rendered="#{empty nireak.eskaintzak}"
+				styleClass="muted" />
+		</h:form>
+
+		<p><h:link outcome="HasieraOrria" value="&#8592; Hasiera" styleClass="btn" /></p>
+	</ui:define>
+</ui:composition>

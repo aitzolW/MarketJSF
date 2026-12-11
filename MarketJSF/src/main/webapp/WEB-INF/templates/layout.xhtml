@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="jakarta.faces.html"
+	xmlns:f="jakarta.faces.core"
+	xmlns:ui="jakarta.faces.facelets">
+<h:head>
+	<f:facet name="first">
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+	</f:facet>
+	<title><ui:insert name="title">Market</ui:insert></title>
+	<f:facet name="last">
+		<h:outputStylesheet library="css" name="style.css" />
+	</f:facet>
+</h:head>
+<h:body>
+	<header class="topbar">
+		<div class="container topbar-inner">
+			<h:link outcome="HasieraOrria" styleClass="brand">
+				<h:outputText value="Market" />
+			</h:link>
+
+			<h:form styleClass="nav">
+				<h:link outcome="EskaintzakKontsultatu" value="Eskaintzak" styleClass="nav-link" />
+				<h:link outcome="EskaintzaSortu" value="Eskaintza sortu" styleClass="nav-link"
+					rendered="#{saioa.logeatuta}" />
+				<h:link outcome="NireEskaintzak" value="Nire eskaintzak" styleClass="nav-link"
+					rendered="#{saioa.logeatuta}" />
+
+				<h:panelGroup styleClass="nav-group" rendered="#{saioa.logeatuta}">
+					<h:outputText value="#{saioa.saltzaileIzena}" styleClass="user" />
+					<h:commandLink value="Saioa itxi" action="#{saioa.itxi}" styleClass="nav-link" />
+				</h:panelGroup>
+				<h:panelGroup styleClass="nav-group" rendered="#{not saioa.logeatuta}">
+					<h:link outcome="SaioaHasi" value="Saioa hasi" styleClass="nav-link" />
+					<h:link outcome="Erregistratu" value="Erregistratu" styleClass="btn btn-primary" />
+				</h:panelGroup>
+			</h:form>
+		</div>
+	</header>
+
+	<main class="content">
+		<div class="container">
+			<h:messages styleClass="messages" infoClass="msg-info" warnClass="msg-warn"
+				errorClass="msg-error" fatalClass="msg-fatal" />
+			<ui:insert name="content">Edukia</ui:insert>
+		</div>
+	</main>
+
+	<footer class="footer">Software Ingeniaritza II &#8211; Market proiektua</footer>
+</h:body>
+</html>
